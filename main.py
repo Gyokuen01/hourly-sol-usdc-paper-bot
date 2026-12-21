@@ -227,10 +227,15 @@ class Bot:
         # kept the band shut, nudge the two largest targets once late on.
         if seq >= 60 and self.orders_sent + len(orders) < 10 and targets:
             ranked = sorted(targets.items(), key=lambda item: (-item[1], item[0]))
+            # Cash already committed to this reply's buys is not free:
+            # the harness rejects buys past the cash on hand, and a
+            # rejected nudge would not count toward the trade minimum.
+            free_cash = self.cash - budget
             for symbol, _ in ranked[:2]:
                 amount = int(0.025 * self.equity)
-                if amount >= MIN_NOTIONAL and amount <= self.cash:
+                if amount >= MIN_NOTIONAL and amount <= free_cash:
                     orders.append(self.make_order("buy", symbol, amount))
+                    free_cash -= amount
 
         self.orders_sent += len(orders)
         return orders[: self.hello["caps"]["max_orders_per_bar"]]

@@ -6,7 +6,8 @@
 
 A deterministic hourly paper-trading bot for the make.fun
 `bars-replay/v1` harness (SOL/USDC universe, 10,000 USDC paper capital,
-net PnL scoring, buy-and-hold baseline to beat).
+net PnL scoring, buy-and-hold baseline to beat). Competition page:
+https://make.fun/bounty/u-luna-dev-hourly-sol-usdc-paper-94dfa8ca
 
 ## Strategy
 
